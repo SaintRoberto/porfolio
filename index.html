@@ -1,180 +1,591 @@
 <!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta property="og:image" content="https://porfolio-rldev.vercel.app/porfolioV2.png" />
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Luna — AI Engineer & Full-Stack Developer</title>
+<meta name="description" content="Roberto Luna — AI Engineer & Full-Stack Developer in Guayaquil, Ecuador. LLM apps, AI agents and chatbots, built end to end with React, TypeScript and Python.">
+<meta property="og:title" content="Roberto Luna — AI Engineer & Full-Stack Developer">
+<meta property="og:description" content="LLM apps, AI agents and chatbots, built end to end. 10+ years in software. Master's in AI & Data Science.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+  :root{
+    --bg:#0b0d10; --bg2:#11151a; --card:#141920; --line:#232a33;
+    --text:#e8ecf1; --muted:#9aa5b1; --dim:#6b7682;
+    --accent:#7cf2c3; --accent2:#8ab4ff; --warn:#ffd27a;
+    --radius:16px; --max:1120px;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#06110c}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath fill='%23A0A0A0' d='M464 128h-80V80c0-26.5-21.5-48-48-48h-160c-26.5 0-48 21.5-48 48v48h-80C21.5 128 0 149.5 0 176v256c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V176c0-26.5-21.5-48-48-48zM192 80c0-8.8 7.2-16 16-16h96c8.8 0 16 7.2 16 16v48h-128V80zM464 432H48c-8.8 0-16-7.2-16-16V256h176v16c0 8.8 7.2 16 16 16h64c8.8 0 16-7.2 16-16v-16h176v160c0 8.8-7.2 16-16 16z'/%3E%3C/svg%3E">
-    <title>I'm LunaRobertoDev - FullStack Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400..900&family=Oxanium:wght@200..800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-wEmeIV1mKuiNpC+IOBjI7aAzPcEZeedi5yW5f2yOq55WWLwNGmvvx4Um1vskeMj0"
-      crossorigin="anonymous"
-    />
+  /* background grid + glow */
+  .bg-grid{position:fixed;inset:0;z-index:-2;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.28;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+  .bg-glow{position:fixed;z-index:-1;width:720px;height:720px;border-radius:50%;filter:blur(120px);opacity:.16;pointer-events:none;
+    background:radial-gradient(circle,var(--accent) 0%,var(--accent2) 60%,transparent 70%);top:-320px;right:-200px}
 
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <nav class="navbar">
-      <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit">RLDev</a></div>
-      <div class="hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="nav-links" id="navLinks">
-        <a href="#skills">Trabajos</a>
-        <a href="#contact">Contacto</a>
-      </div>
-    </nav>
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(11,13,16,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-color:var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:13px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06110c}
+  .nav-links{display:flex;gap:28px;align-items:center;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .lang{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:none;color:var(--muted);cursor:pointer}
+  .lang:hover{color:var(--text);border-color:var(--dim)}
+  .lang b{color:var(--accent);font-weight:400}
+  @media(max-width:760px){.nav-links a:not(.keep){display:none}}
 
-    <section class="hero" id="hero">
-      <div class="row col-12">
-        <div class="hero-content col-lg-7 col-xs-12 ">
-          <h1>FullStack Developer<br />Diseño y arquitectura Web</h1>
-          <p class="description-lg">
-            Mi nombre es Roberto Luna, desarrollador FullStack con experiencia
-            en la creación de interfaces intuitivas, accesibles y de alto
-            rendimiento. Trabajando en proyectos de plataformas 
-            e-commerce y aplicaciones empresariales, siempre con
-            enfoque en la escalabilidad, optimización y una experiencia de
-            usuario impecable.
-          </p>
-          <p class="description-xs">
-            Soy Roberto Luna, desarrollador FullStack especializado en
-            e-commerce y Web Apps de alto rendimiento.
-          </p>
-        </div>
-        <div class="col-lg-5 col-xs-12 hero-image" id="hero-image">
-          <div class="box-card">
-            <div class="face front">
-              <img src="assets/react.png" alt="Desarrollo web" />
-            </div>
-            <div class="face back">
-              <img src="assets/js.png" alt="Desarrollo web" />
-            </div>
-            <div class="face right">
-              <img src="assets/js.png" alt="Desarrollo web" />
-            </div>
-            <div class="face left">
-              <img src="assets/php.png" alt="Desarrollo web" />
-            </div>
-            <div class="face top">
-              <img src="assets/vue.png" alt="Desarrollo web" />
-            </div>
-            <div class="face bottom">
-              <img src="assets/python.png" alt="Desarrollo web" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <div class="center-block">
-      <a href="#skills" class="scroll-down center-block">&#x2193;</a>
+  /* hero */
+  .hero{padding:96px 0 80px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding:64px 0 56px}}
+  .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);background:var(--bg2);padding:7px 14px;border-radius:999px;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(124,242,195,.6);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,242,195,.55)}70%{box-shadow:0 0 0 10px rgba(124,242,195,0)}100%{box-shadow:0 0 0 0 rgba(124,242,195,0)}}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:24px;font-size:18px;color:var(--muted);max-width:560px}
+  .lead strong{color:var(--text);font-weight:500}
+  .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:500;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#06110c}
+  .btn-ghost{border:1px solid var(--line);background:var(--bg2)}
+  .btn-ghost:hover{border-color:var(--dim)}
+  .meta{display:flex;gap:28px;margin-top:44px;flex-wrap:wrap}
+  .meta div{font-size:13px;color:var(--dim)}
+  .meta b{display:block;font-family:var(--display);font-size:26px;color:var(--text);font-weight:700;letter-spacing:-.02em}
+
+  /* terminal / agent card */
+  .term{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.02) inset}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .term-bar i{width:11px;height:11px;border-radius:50%;background:#2c333d}
+  .term-bar span{margin-left:10px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .term-body{padding:20px;font-family:var(--mono);font-size:13px;line-height:1.75;min-height:330px}
+  .ln{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;white-space:pre-wrap}
+  .ln.on{opacity:1;transform:none}
+  .c-dim{color:var(--dim)} .c-acc{color:var(--accent)} .c-acc2{color:var(--accent2)} .c-warn{color:var(--warn)}
+  .cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  section{padding:88px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--accent);letter-spacing:.04em;margin-bottom:14px}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;line-height:1.1;max-width:720px}
+  .sub{color:var(--muted);margin-top:14px;max-width:620px;font-size:17px}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  @media(max-width:900px){.svc{grid-template-columns:1fr}}
+  .svc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .25s,transform .25s}
+  .svc-card:hover{border-color:#34404d;transform:translateY(-3px)}
+  .svc-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);margin-bottom:20px}
+  .svc-ico svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .svc-card h3{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .svc-card p{color:var(--muted);margin-top:10px;font-size:15px}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px}
+  @media(max-width:860px){.projects{grid-template-columns:1fr}}
+  .proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s}
+  .proj:hover{border-color:#34404d;transform:translateY(-3px)}
+  .proj.feature{grid-column:1/-1;background:linear-gradient(135deg,rgba(124,242,195,.07),rgba(138,180,255,.05) 60%,transparent),var(--card)}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);border:1px solid rgba(124,242,195,.3);background:rgba(124,242,195,.06);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .tag.blue{color:var(--accent2);border-color:rgba(138,180,255,.3);background:rgba(138,180,255,.06)}
+  .proj h3{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;margin-top:18px}
+  .proj p{color:var(--muted);margin-top:10px;font-size:15px}
+  .proj ul{list-style:none;margin-top:16px;display:grid;gap:8px}
+  .proj li{font-size:14.5px;color:var(--muted);padding-left:20px;position:relative}
+  .proj li::before{content:"";position:absolute;left:2px;top:10px;width:8px;height:2px;background:var(--accent)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}
+  .stack span{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:4px 9px;border-radius:7px}
+  .links{display:flex;gap:16px;margin-top:18px;font-size:14px}
+  .links a{color:var(--accent2);display:inline-flex;align-items:center;gap:6px}
+  .links a:hover{text-decoration:underline}
+  .feature-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:start}
+  @media(max-width:860px){.feature-grid{grid-template-columns:1fr}}
+
+  /* stack */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+  @media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.skills{grid-template-columns:1fr}}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .sk h4{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:400;margin-bottom:14px}
+  .sk div{display:flex;flex-wrap:wrap;gap:6px}
+  .sk span{font-size:13.5px;background:var(--bg2);border:1px solid var(--line);padding:5px 10px;border-radius:8px}
+
+  /* timeline */
+  .tl{margin-top:48px;display:grid;gap:0}
+  .tl-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .tl-row:last-child{border-bottom:none}
+  @media(max-width:700px){.tl-row{grid-template-columns:1fr;gap:6px}}
+  .tl-date{font-family:var(--mono);font-size:13px;color:var(--dim);padding-top:4px}
+  .tl-row h3{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .tl-row h3 em{font-style:normal;color:var(--muted);font-weight:500}
+  .tl-row p{color:var(--muted);font-size:15px;margin-top:6px}
+  .now{font-family:var(--mono);font-size:11px;color:#06110c;background:var(--accent);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:3px}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+  @media(max-width:760px){.edu{grid-template-columns:1fr}}
+  .edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .edu-card .yr{font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  .edu-card h3{font-family:var(--display);font-size:21px;font-weight:700;margin-top:10px;letter-spacing:-.01em}
+  .edu-card p{color:var(--muted);margin-top:4px;font-size:15px}
+
+  /* contact */
+  .contact{text-align:center;padding:110px 0}
+  .contact h2{margin:0 auto}
+  .contact .sub{margin:16px auto 0}
+  .contact .cta{justify-content:center}
+  .socials{display:flex;justify-content:center;gap:12px;margin-top:28px}
+  .socials a{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;transition:border-color .2s,transform .2s}
+  .socials a:hover{border-color:var(--dim);transform:translateY(-2px)}
+  .socials svg{width:20px;height:20px;fill:var(--text)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+
+  /* ---------- visuals ---------- */
+  .viz{position:relative;border-radius:12px;border:1px solid var(--line);background:#0e1217;overflow:hidden;margin:-6px -6px 22px;height:220px}
+  .proj.feature .viz{height:300px;margin:0 0 26px}
+  .viz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(20,25,32,.9))}
+  .proj:hover .viz .float{transform:translateY(-4px)}
+  .float{transition:transform .4s ease}
+  /* fake website + chat widget */
+  .site{position:absolute;inset:0;padding:22px}
+  .site .bar{height:10px;border-radius:5px;background:#1c232c;margin-bottom:12px}
+  .site .hero-b{height:86px;border-radius:10px;background:linear-gradient(120deg,#16303a,#1b2440);margin:18px 0 14px}
+  .site .row{display:flex;gap:10px}.site .row i{flex:1;height:54px;border-radius:8px;background:#161c24}
+  .chatw{position:absolute;right:22px;bottom:18px;width:min(330px,62%);background:#151b23;border:1px solid #2a3440;border-radius:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.7);font-size:12.5px;z-index:2}
+  .chatw .hd{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #2a3440;font-weight:500}
+  .chatw .hd b{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#06110c;font-size:10px}
+  .chatw .hd small{margin-left:auto;color:var(--accent);font-family:var(--mono);font-size:10px}
+  .msgs{padding:12px;display:grid;gap:8px}
+  .m{max-width:85%;padding:8px 11px;border-radius:12px;line-height:1.45}
+  .m.u{justify-self:end;background:#2a3a52;border-bottom-right-radius:4px}
+  .m.b{background:#1d2631;border:1px solid #2a3440;border-bottom-left-radius:4px}
+  .m.b em{font-style:normal;color:var(--accent)}
+  .src{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  /* telegram */
+  .tg{position:absolute;inset:0;background:linear-gradient(160deg,#10202b,#0e1217);padding:16px;display:grid;gap:8px;align-content:start;font-size:12.5px}
+  .tg .m.u{background:#2b5278}
+  .tg .loc{display:flex;align-items:center;gap:8px}
+  .tg .pin{width:44px;height:34px;border-radius:7px;background:repeating-linear-gradient(45deg,#1f3a2f 0 6px,#1a3228 6px 12px);display:grid;place-items:center;font-size:16px}
+  .kb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:2px}
+  .kb span{text-align:center;padding:6px;border-radius:8px;background:#1d2b38;font-family:var(--mono);font-size:11.5px}
+  .kb span.sel{background:var(--accent);color:#06110c}
+  /* storyboard */
+  .sb{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .fr{display:flex;flex-direction:column;gap:5px}
+  .fr svg{width:100%;flex:1;border-radius:7px;background:#161c24;border:1px solid #232b35}
+  .fr span{font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+  .fr svg *{stroke:#5d6b79;fill:none;stroke-width:1.4}
+  .fr svg .a{stroke:var(--accent)} .fr svg .f{fill:#222b36;stroke:none}
+  /* dashboard */
+  .dash{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;gap:10px}
+  .kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:#151b23;border:1px solid #232b35;border-radius:9px;padding:8px 10px}
+  .kpi small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
+  .kpi b{font-family:var(--display);font-size:18px}
+  .kpi b.r{color:#ff8a7a}.kpi b.g{color:var(--accent)}.kpi b.y{color:var(--warn)}
+  .map{background:#151b23;border:1px solid #232b35;border-radius:9px;position:relative;overflow:hidden}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .bars{background:#151b23;border:1px solid #232b35;border-radius:9px;display:flex;align-items:flex-end;gap:6px;padding:10px}
+  .bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--accent2),#3b5a8f)}
+  /* table */
+  .tbl{position:absolute;inset:0;padding:16px;font-size:11.5px}
+  .tbl .th,.tbl .tr{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:8px;padding:8px 10px;align-items:center}
+  .tbl .th{font-family:var(--mono);font-size:10px;color:var(--dim);border-bottom:1px solid #232b35}
+  .tbl .tr{border-bottom:1px solid #1a2029}
+  .pill{justify-self:start;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px}
+  .pill.r{background:rgba(255,138,122,.12);color:#ff8a7a}.pill.g{background:rgba(124,242,195,.12);color:var(--accent)}.pill.y{background:rgba(255,210,122,.12);color:var(--warn)}
+  .viz.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+  /* avatar */
+  .who{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .avatar{width:64px;height:64px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:none}
+  .avatar img,.avatar span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--bg2);font-family:var(--display);font-weight:700;font-size:20px}
+  .who .status{margin:0}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rv,.ln{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo"><span class="logo-mark">RL</span>Roberto Luna</a>
+    <div class="nav-links">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#stack" data-i18n="nav.stack">Stack</a>
+      <a href="#experience" data-i18n="nav.exp">Experience</a>
+      <a href="#contact" class="keep" data-i18n="nav.contact">Contact</a>
+      <button class="lang keep" id="langBtn" aria-label="Switch language"><b>EN</b> / ES</button>
     </div>
+  </div>
+</nav>
 
-    <section class="skills pt-3" id="skills">
-      <div class="row">
-        <div class="col-12">
-          <h2>Trabajos recientes</h2>
-
-              <p>Aquí encontrarás una selección de proyectos en los que he trabajado, 
-                cada uno demostrando mi compromiso con la innovación y la calidad. 
-                si quieres conocer mas enviame un <a href="mailto:luna.robertodev@gmail.com">correo</a>
-              </p>
-              </div>
-      </div>
-        <div class="row pt-5">
-          <div class="card col-4">
-            <a
-              href="https://dbz-six.vercel.app"
-              target="_blank"
-              style="text-decoration: none; color: inherit"
-            >
-              <div class="face1">
-                <div class="content p-2">
-                  <h2>Web App</h2>
-                  <p>
-                    Aplicación web interactiva que consume una API externa para
-                    mostrar información dinámica. Desarrollada con Vue.js, Axios
-                    y Vite, y desplegada en Vercel para un rendimiento
-                    optimizado.
-                  </p>
-                </div>
-              </div>
-              <div class="face2">
-                <img src="assets/dbz.png" alt="Desarrollo web" width="90%" />
-              </div>
-            </a>
-          </div>
-
-          <div class="card col-4">
-            <a
-              href="https://www.gloriasaltos.com/"
-              target="_blank"
-              style="text-decoration: none; color: inherit"
-            >
-              <div class="face1">
-                <div class="content p-2">
-                  <h2>E-commerce</h2>
-                  <p>
-                    Sitio de comercio electrónico creado con WordPress, 
-                    optimizado para una navegación intuitiva y 
-                    una experiencia de compra fluida con integración de pagos seguros
-                  </p>
-                </div>
-              </div>
-              <div class="face2">
-                <img src="assets/gs.png" alt="Desarrollo web" width="100%" />
-              </div>
-            </a>
-          </div>
-
-          <div class="card col-4">
-            <a
-              href="https://cap-coe.gestionderiesgos.gob.ec/"
-              target="_blank"
-              style="text-decoration: none; color: inherit"
-            >
-              <div class="face1">
-                <div class="content">
-                  <h2>B2B App</h2>
-                  <p>
-                    Desarrollo de soluciones tecnológicas para la gestión de transacciones y 
-                    análisis de datos financieros, optimizando procesos para empresas del sector.
-
-                  </p>
-                </div>
-              </div>
-              <div class="face2">
-                <img src="assets/postman.png" alt="Desarrollo web" width="100%" />
-              </div>
-            </a>
-          </div>
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="who">
+          <div class="avatar"><img src="assets/roberto.jpg" alt="Roberto Luna" onerror="this.outerHTML='<span>RL</span>'"></div>
+          <div class="status"><span class="dot"></span><span data-i18n="hero.status">Open to work · Remote, worldwide</span></div>
         </div>
-      </body>
-    </section>
-
-    <footer id="contact">
-      <div class="social-links">
-        <a href="https://github.com/SaintRoberto"><i class="fab fa-github"></i>GitHub</a>
-        <a href="https://www.linkedin.com/in/roberto-luna/"><i class="fab fa-linkedin"></i> LinkedIn</a>
-        <a href="mailto:luna.robertodev@gmail.com"><i class="fas fa-envelope"></i>Email</a>
+        <h1 data-i18n="hero.title">AI Developer<br><span class="grad">&amp; Full-Stack Engineer</span></h1>
+        <p class="lead" data-i18n="hero.lead">Software engineer with <strong>10+ years</strong> shipping web apps, APIs and data workflows, and a <strong>Master's in AI &amp; Data Science</strong>. I take LLM features from idea to production: chatbots, agents and automations, from the React UI to the Python backend.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#work" data-i18n="hero.cta1">See my work →</a>
+          <a class="btn btn-ghost" href="mailto:luna.robertodev@gmail.com" data-i18n="hero.cta2">Get in touch</a>
+        </div>
+        <div class="meta">
+          <div><b>10+</b><span data-i18n="meta.years">years in software</span></div>
+          <div><b>M.Sc.</b><span data-i18n="meta.msc">AI &amp; Data Science</span></div>
+          <div><b>EN · ES</b><span data-i18n="meta.lang">working languages</span></div>
+        </div>
       </div>
-      <p>© 2024 LunaRobertoDev. Todos los derechos reservados.</p>
-    </footer>
-  </body>
-  <script src="script.js"></script>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>agent.run — roberto@dev</span></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </header>
+  </div>
+
+  <!-- What I do -->
+  <section>
+    <div class="wrap">
+      <div class="rv">
+        <div class="eyebrow" data-i18n="svc.eyebrow">// what I do</div>
+        <h2 data-i18n="svc.title">Software engineering first. AI where it actually helps.</h2>
+      </div>
+      <div class="svc">
+        <div class="svc-card rv">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div>
+          <h3 data-i18n="svc.1t">LLM apps &amp; chatbots</h3>
+          <p data-i18n="svc.1p">Assistants for websites, Telegram and internal tools, connected to your data and to multiple model providers.</p>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+          <h3 data-i18n="svc.2t">AI agents &amp; automation</h3>
+          <p data-i18n="svc.2p">Agents and workflows that read, decide and act: reports, notifications, data collection and repetitive operations.</p>
+        </div>
+        <div class="svc-card rv">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l3 2-3 2M12 13h5"/></svg></div>
+          <h3 data-i18n="svc.3t">Full-stack product</h3>
+          <p data-i18n="svc.3p">React / TypeScript frontends, Python and PHP APIs, PostgreSQL, auth, roles and cloud deploys: the whole product, not just the model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="wrap">
+      <div class="rv">
+        <div class="eyebrow" data-i18n="work.eyebrow">// selected work</div>
+        <h2 data-i18n="work.title">Recent projects</h2>
+        <p class="sub" data-i18n="work.sub">Real systems in production for logistics, public-sector risk management and electoral monitoring in Ecuador.</p>
+      </div>
+
+      <div class="projects">
+        <article class="proj feature rv">
+          <div class="viz" aria-hidden="true">
+            <div class="site"><div class="bar" style="width:38%"></div><div class="bar" style="width:62%;opacity:.6"></div><div class="hero-b"></div><div class="row"><i></i><i></i><i></i><i></i></div></div>
+            <div class="chatw float"><div class="hd"><b>AI</b>AseLogin Assistant<small>● online</small></div>
+              <div class="msgs"><div class="m u">What documents do I need to import from China?</div>
+              <div class="m b">For an import you'll need the <em>commercial invoice</em>, <em>packing list</em>, <em>bill of lading</em> and the DAI customs declaration. Want me to connect you with an advisor?<div class="src">↳ source: aselogin.com/importaciones</div></div></div></div>
+          </div>
+          <div class="feature-grid">
+            <div>
+              <div class="proj-top"><span class="tag" data-i18n="p1.tag">AI · Full-stack</span></div>
+              <h3 data-i18n="p1.t">AseLogin — AI assistant &amp; document platform</h3>
+              <p data-i18n="p1.p">For an international logistics firm: an AI chatbot on the company website plus a secure document-management platform for clients, shipments and customs files.</p>
+              <div class="links"><a href="https://aselogin.com" target="_blank" rel="noopener">aselogin.com ↗</a></div>
+            </div>
+            <ul>
+              <li data-i18n="p1.b1">AI chatbot on the company website that indexes the entire site, so visitors can ask about any service, process or detail and get an instant answer.</li>
+              <li data-i18n="p1.b2">Client → folders → shipment file → document flow, with versioning, sharing and an in-portal notification system.</li>
+              <li data-i18n="p1.b3">Role-based access, JWT auth, encrypted sensitive fields and a full audit log.</li>
+              <li data-i18n="p1.b4">20-stage shipment tracker with email templates, statistics and CSV export.</li>
+            </ul>
+          </div>
+          <div class="stack"><span>LLMs</span><span>WordPress</span><span>React</span><span>Ant Design</span><span>Flask</span><span>SQLAlchemy</span><span>PostgreSQL / Supabase</span><span>Google Drive API</span><span>JWT</span></div>
+        </article>
+
+        <article class="proj rv">
+          <div class="viz" aria-hidden="true"><div class="sb">
+            <div class="fr"><svg viewBox="0 0 100 60"><path d="M0 44 L30 30 L55 40 L100 22"/><circle class="a" cx="78" cy="14" r="6"/></svg><span>SC 01 · WIDE · EXT. DAWN</span></div>
+            <div class="fr"><svg viewBox="0 0 100 60"><circle cx="50" cy="22" r="9"/><path d="M34 60 Q50 30 66 60"/><path class="a" d="M10 10 h12 M10 10 v8"/></svg><span>SC 02 · MEDIUM · HERO</span></div>
+            <div class="fr"><svg viewBox="0 0 100 60"><circle cx="30" cy="26" r="8"/><circle cx="70" cy="26" r="8"/><path d="M18 60 Q30 36 42 60 M58 60 Q70 36 82 60"/><path class="a" d="M42 20 h16"/></svg><span>SC 03 · TWO-SHOT</span></div>
+            <div class="fr"><svg viewBox="0 0 100 60"><rect x="18" y="12" width="64" height="40" rx="2"/><path d="M50 12 v40"/><path class="a" d="M30 32 l8 -6 l8 6"/></svg><span>SC 04 · INT. OFFICE</span></div>
+            <div class="fr"><svg viewBox="0 0 100 60"><circle cx="50" cy="30" r="16"/><circle cx="44" cy="27" r="2" class="a"/><circle cx="56" cy="27" r="2" class="a"/><path d="M44 37 q6 4 12 0"/></svg><span>SC 05 · CLOSE-UP</span></div>
+            <div class="fr"><svg viewBox="0 0 100 60"><path d="M0 50 h100"/><path d="M20 50 v-20 h12 v20 M60 50 v-30 h16 v30"/><path class="a" d="M40 20 l10 -8 l10 8"/></svg><span>SC 06 · EST. CITY</span></div>
+          </div></div>
+          <div class="proj-top"><span class="tag" data-i18n="p6.tag">Generative AI · Film</span></div>
+          <h3 data-i18n="p6.t">AI Storyboard Assistant</h3>
+          <p data-i18n="p6.p">Tool for a film production company that helps writers turn scripts and ideas into structured storyboards, scene by scene.</p>
+          <ul>
+            <li data-i18n="p6.b1">LLM calls routed through Vercel AI Gateway, so the team can switch or combine model providers.</li>
+            <li data-i18n="p6.b2">Prompts designed for scene breakdown, shot descriptions and consistent characters.</li>
+          </ul>
+          <div class="stack"><span>LLMs</span><span>Vercel AI Gateway</span><span>Prompt engineering</span></div>
+        </article>
+
+        <article class="proj rv">
+          <div class="viz" aria-hidden="true"><div class="tg">
+            <div class="m b">🌧 Daily sweep · Guayas<br>Share your location and report the rain level.</div>
+            <div class="m u loc float"><span class="pin">📍</span>Location shared</div>
+            <div class="m b">Rain level?<div class="kb"><span>1</span><span>2</span><span class="sel">3</span><span>4</span></div></div>
+            <div class="src" style="justify-self:end">✓ saved · BARRIDO-2026-07-17</div>
+          </div></div>
+          <div class="proj-top"><span class="tag blue" data-i18n="p2.tag">Bot · Public sector</span></div>
+          <h3>Riesgos Ecuador Bot</h3>
+          <p data-i18n="p2.p">Telegram bot and API for disaster-risk monitoring. It sends daily bulletins and collects geolocated field reports from local governments.</p>
+          <ul>
+            <li data-i18n="p2.b1">Webhook flows for contact registration, rain-level reports and event follow-ups.</li>
+            <li data-i18n="p2.b2">Conversation state stored per chat; reports saved with location and severity.</li>
+          </ul>
+          <div class="stack"><span>Python 3.13</span><span>Telegram Bot API</span><span>PostgreSQL</span><span>Alembic</span><span>REST</span><span>pytest</span></div>
+          <div class="links"><a href="https://github.com/SaintRoberto/RiesgosEcuadorBot" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="proj rv">
+          <div class="viz shot"><img src="data:image/jpeg;base64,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SOhyrOoYr9PShiRkaPr0+pSXReyeGCIMUbIy2GIwRnOeM9BVGDxbdNZLdzacYoJDtRiwJJZSUGATySNv1IrporaCF3eOKNHkOWZVALH39aalnbRqwSCFAzbyFQAFvU+9O4HOf8JTfM02NNCqkohVmcAb/MCHPfHJPTt70DxLeeaWeK3ESxlCm4/6wTeUTn+73+ldGLO281pfIh8xyCz7BlsdMnvTja2zfegiPBHKg8Hr+fei4FfSr6S9hl81UEkMrRMYzlGxjkH8av1FDDFBEscSJHGvRUAAH4VJuHrSGLRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSbh60bh60ALRSZHrS0Ac/4hudQS+trfT2n82SKRlEQXBYbdu/d0XnnHNQHxBemR4/JtUKvMFaSQgER43dupJ4HoDXSMqbt7AZAwGI6VBLbWc6hZYoHUNvwygjPrz3oQHPv4nlkDIts0bx7Gl+bG1XZAnbqQx/75NEPim6cxK9tAjXKhoT5h2qC5X5zj2HT1xXRmO3LEkREtjJIHOOn5Ux7azkQo8UDIRtKlQQRnOPpT0Ec7c+KZbOWRGiSWRbgRsobI24jyVPGBl+/wD+rX0fU5NQNysyJFLDJtMYySB2JPQ5HORVo2lixXdBbnacrlF4PqPyFSQRWtspEKQxBjuIQBcn14oGT0U3zE/vr+dHmJ/fX86QDqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if31/OjzE/vr+dADqKb5if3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" alt="SITREP Automate — report generator screen"></div>
+          <div class="proj-top"><span class="tag blue" data-i18n="p3.tag">Web app · Public sector</span></div>
+          <h3>SITREP Automate — SNGR</h3>
+          <p data-i18n="p3.p">Automated situation reports for Ecuador's National Risk Management Secretariat: query adverse events by type, province and date and generate the official SITREP in seconds.</p>
+          <ul>
+            <li data-i18n="p3.b1">National, provincial, comparative, water-body and hourly reports, exported to PDF and Word.</li>
+            <li data-i18n="p3.b2">Integrates INAMHI hydrometeorological bulletins and computes the impact level automatically.</li>
+          </ul>
+          <div class="stack"><span>JavaScript</span><span>Python</span><span>PostgreSQL</span><span>PDF / Word export</span></div>
+          <div class="links"><a href="https://sitrep.gestionderiesgos.gob.ec/" target="_blank" rel="noopener">Live ↗</a><a href="https://github.com/SaintRoberto/Sitrep-SNGR" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </article>
+
+        <article class="proj rv">
+          <div class="viz" aria-hidden="true"><div class="tbl">
+            <div class="th"><span>EVENT</span><span>PROVINCE</span><span>STATUS</span></div>
+            <div class="tr"><span>Power outage · precinct</span><span>Manabí</span><span class="pill r">open</span></div>
+            <div class="tr"><span>Road blocked · access</span><span>Pichincha</span><span class="pill y">follow-up</span></div>
+            <div class="tr"><span>Flooding near venue</span><span>Guayas</span><span class="pill g">resolved</span></div>
+            <div class="tr"><span>Material delayed</span><span>Azuay</span><span class="pill y">follow-up</span></div>
+          </div></div>
+          <div class="proj-top"><span class="tag blue" data-i18n="p4.tag">Web app · Elections</span></div>
+          <h3 data-i18n="p4.t">CNE — Electoral adverse events</h3>
+          <p data-i18n="p4.p">System to register and follow adverse events during Ecuador's electoral process, with a TypeScript frontend and a PostgreSQL-driven backend.</p>
+          <div class="stack"><span>TypeScript</span><span>PostgreSQL</span><span>PL/pgSQL</span></div>
+          <div class="links"><a href="https://github.com/SaintRoberto/cne-fe" target="_blank" rel="noopener">Frontend ↗</a><a href="https://github.com/SaintRoberto/cne-be" target="_blank" rel="noopener">Backend ↗</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="rv">
+        <div class="eyebrow" data-i18n="stack.eyebrow">// toolbox</div>
+        <h2 data-i18n="stack.title">Stack</h2>
+      </div>
+      <div class="skills">
+        <div class="sk rv"><h4 data-i18n="stack.ai">AI &amp; data</h4><div><span>LLMs</span><span>AI Agents</span><span>Prompt engineering</span><span>RAG</span><span>MCP</span><span>Vercel AI Gateway</span><span>Machine Learning</span><span>Deep Learning</span><span>Data analysis</span></div></div>
+        <div class="sk rv"><h4>Frontend</h4><div><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Vue 3</span><span>Redux</span><span>Vite</span><span>Material UI</span><span>Ant Design</span><span>Tailwind</span></div></div>
+        <div class="sk rv"><h4>Backend</h4><div><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>PHP</span><span>REST APIs</span><span>JWT</span><span>Webhooks</span><span>Telegram Bot API</span></div></div>
+        <div class="sk rv"><h4 data-i18n="stack.data">Data, cloud &amp; quality</h4><div><span>PostgreSQL</span><span>Supabase</span><span>MySQL</span><span>SQL Server</span><span>Docker</span><span>Google Cloud</span><span>Vercel</span><span>Cypress</span><span>pytest</span><span>Git</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="rv">
+        <div class="eyebrow" data-i18n="exp.eyebrow">// experience</div>
+        <h2 data-i18n="exp.title">10+ years building software that people use every day</h2>
+      </div>
+      <div class="tl">
+        <div class="tl-row rv"><div class="tl-date">2025 — <span data-i18n="exp.present">Present</span></div><div><h3><span data-i18n="exp.e1t">AI Engineer &amp; Full-Stack Developer</span> <em>· Secretaría Nacional de Gestión de Riesgos</em><span class="now" data-i18n="exp.now">now</span></h3><p data-i18n="exp.e1p">SITREP Automate for automated situation reports, a Telegram bot for field reports from local governments, and data and reporting workflows for emergency monitoring. Independently: an AI storyboard assistant and the AseLogin AI chatbot and document platform.</p></div></div>
+        <div class="tl-row rv"><div class="tl-date">2023 — 2025</div><div><h3>Frontend Developer <em>· PandoAlts (US)</em></h3><p data-i18n="exp.e2p">Investment platform MVP and a pharmaceutical regulatory-compliance MVP. React, Redux, Google Cloud, Cypress.</p></div></div>
+        <div class="tl-row rv"><div class="tl-date">2023 — 2024</div><div><h3>Frontend Developer <em>· Arkkosoft · Novacomp (US)</em></h3><p data-i18n="exp.e3p">Frontend development for US-based clients.</p></div></div>
+        <div class="tl-row rv"><div class="tl-date">2020 — 2023</div><div><h3>Full-Stack Engineer <em>· RP3 Retail Software</em></h3><p data-i18n="exp.e4p">B2B financial system with PHP, SQL Server and Vue 3; REST APIs for invoicing and reporting; WooCommerce customizations.</p></div></div>
+        <div class="tl-row rv"><div class="tl-date">2020 — 2021</div><div><h3>Full-Stack Engineer <em>· Pentalogix (Oregon, US)</em></h3><p data-i18n="exp.e5p">Web interface for a SaaS product showcasing integrated-circuit design components. Sprint estimation with the project lead.</p></div></div>
+        <div class="tl-row rv"><div class="tl-date">2012 — 2020</div><div><h3>Senior Software Engineer <em>· GEA Internacional</em></h3><p data-i18n="exp.e6p">B2B claims-control system used by 10 insurance companies in Ecuador and El Salvador, a risk heat-map with Google Maps, and an SMS microservice.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <div class="wrap">
+      <div class="rv"><div class="eyebrow" data-i18n="edu.eyebrow">// education</div><h2 data-i18n="edu.title">Education</h2></div>
+      <div class="edu">
+        <div class="edu-card rv"><div class="yr">2025 — 2026</div><h3 data-i18n="edu.1t">Master's in Artificial Intelligence &amp; Data Science</h3><p>Universidad Casa Grande</p></div>
+        <div class="edu-card rv"><div class="yr">2004 — 2010</div><h3 data-i18n="edu.2t">Computer Engineering</h3><p>Universidad Católica de Santiago de Guayaquil</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap rv">
+      <div class="eyebrow" data-i18n="c.eyebrow">// contact</div>
+      <h2 data-i18n="c.title">Building something with AI? Let's talk.</h2>
+      <p class="sub" data-i18n="c.sub">Open to full-time remote roles anywhere in the world, and to freelance projects.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:luna.robertodev@gmail.com">luna.robertodev@gmail.com</a></div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/roberto-luna/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://github.com/SaintRoberto" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+        <a href="mailto:luna.robertodev@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2-.5L12 10.7 19.8 5H4.2zM20 6.9l-7.4 5.4a1 1 0 0 1-1.2 0L4 6.9v11.6c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V6.9z"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Roberto Luna</span><span>Guayaquil, Ecuador</span></div></footer>
+
+<script>
+const I18N = {
+  es: {
+    "nav.work":"Proyectos","nav.stack":"Stack","nav.exp":"Experiencia","nav.contact":"Contacto",
+    "hero.status":"Disponible · Remoto, desde cualquier parte del mundo",
+    "hero.title":"Desarrollador IA<br><span class=\"grad\">&amp; Full-Stack Engineer</span>",
+    "hero.lead":"Ingeniero de software con <strong>más de 10 años</strong> creando aplicaciones web, APIs y flujos de datos, y una <strong>Maestría en IA y Ciencia de Datos</strong>. Llevo funciones con LLMs de la idea a producción: chatbots, agentes y automatizaciones, desde la interfaz en React hasta el backend en Python.",
+    "hero.cta1":"Ver proyectos →","hero.cta2":"Contáctame",
+    "meta.years":"años en software","meta.msc":"IA y Ciencia de Datos","meta.lang":"idiomas de trabajo",
+    "svc.eyebrow":"// qué hago","svc.title":"Primero ingeniería de software. IA donde de verdad suma.",
+    "svc.1t":"Apps con LLMs y chatbots","svc.1p":"Asistentes para sitios web, Telegram y herramientas internas, conectados a tus datos y a varios proveedores de modelos.",
+    "svc.2t":"Agentes de IA y automatización","svc.2p":"Agentes y flujos que leen, deciden y actúan: reportes, notificaciones, recolección de datos y tareas repetitivas.",
+    "svc.3t":"Producto full-stack","svc.3p":"Frontends en React / TypeScript, APIs en Python y PHP, PostgreSQL, autenticación, roles y despliegue en la nube: el producto completo, no solo el modelo.",
+    "work.eyebrow":"// proyectos","work.title":"Proyectos recientes","work.sub":"Sistemas reales en producción para logística, gestión de riesgos del sector público y monitoreo electoral en Ecuador.",
+    "p1.tag":"IA · Full-stack","p1.t":"AseLogin — asistente con IA y plataforma documental",
+    "p1.p":"Para una empresa de logística internacional: un chatbot con IA en el sitio web y una plataforma segura de gestión documental para clientes, embarques y expedientes aduaneros.",
+    "p1.b1":"Chatbot con IA en el sitio web que indexa todo el contenido, para que cualquier visitante pregunte por un servicio, proceso o detalle y reciba la respuesta al instante.",
+    "p1.b2":"Flujo cliente → carpetas → expediente → documento, con versiones, permisos para compartir y notificaciones en el portal.",
+    "p1.b3":"Acceso por roles, autenticación JWT, campos sensibles cifrados y auditoría completa.",
+    "p1.b4":"Seguimiento de embarques en 20 etapas con plantillas de correo, estadísticas y exportación a CSV.",
+    "p6.tag":"IA generativa · Cine","p6.t":"Asistente de Storyboard con IA","p6.p":"Herramienta para una productora de cine que ayuda a convertir guiones e ideas en storyboards estructurados, escena por escena.",
+    "p6.b1":"Llamadas a LLMs a través de Vercel AI Gateway, para cambiar o combinar proveedores de modelos.","p6.b2":"Prompts diseñados para desglose de escenas, descripción de planos y personajes consistentes.",
+    "p2.tag":"Bot · Sector público","p2.p":"Bot de Telegram y API para el monitoreo de riesgos. Envía boletines diarios y recoge reportes de campo georreferenciados de los gobiernos locales.",
+    "p2.b1":"Flujos por webhook para registro de contactos, reportes de nivel de lluvia y seguimiento de eventos.",
+    "p2.b2":"Estado de la conversación guardado por chat; reportes con ubicación y nivel de severidad.",
+    "p3.tag":"Web app · Sector público","p3.p":"Reportes de situación automatizados para la Secretaría Nacional de Gestión de Riesgos: consulta eventos adversos por tipo, provincia y fecha y genera el SITREP oficial en segundos.",
+    "p3.b1":"Reportes nacional, provincial, comparativo, de cuerpos hídricos y por horas, exportados a PDF y Word.","p3.b2":"Integra los boletines hidrometeorológicos del INAMHI y calcula el nivel de afectación automáticamente.",
+    "p4.tag":"Web app · Elecciones","p4.t":"CNE — Eventos adversos electorales","p4.p":"Sistema para registrar y dar seguimiento a eventos adversos durante el proceso electoral del Ecuador, con frontend en TypeScript y backend sobre PostgreSQL.",
+    "p5.tag":"Fintech · MVP","p5.t":"Plataforma de inversión en activos alternativos","p5.p":"MVP para PandoAlts (EE. UU.). Centralicé el estado en Redux, construí un módulo de notificaciones, integré analítica con Pendo y cubrí los flujos con pruebas end-to-end en Cypress.",
+    "stack.eyebrow":"// herramientas","stack.title":"Stack","stack.ai":"IA y datos","stack.data":"Datos, nube y calidad",
+    "exp.eyebrow":"// experiencia","exp.title":"Más de 10 años creando software que la gente usa todos los días","exp.present":"Actualidad","exp.now":"actual",
+    "exp.e1t":"AI Engineer y Desarrollador Full-Stack","exp.e1p":"SITREP Automate para reportes de situación automáticos, bot de Telegram para reportes de campo de los gobiernos locales y flujos de datos y reportes para el monitoreo de emergencias. En paralelo: asistente de storyboards con IA y el chatbot y la plataforma documental de AseLogin.",
+    "exp.e2p":"MVP de plataforma de inversión y MVP de cumplimiento regulatorio farmacéutico. React, Redux, Google Cloud, Cypress.",
+    "exp.e3p":"Desarrollo frontend para clientes de EE. UU.",
+    "exp.e4p":"Sistema financiero B2B con PHP, SQL Server y Vue 3; APIs REST de facturación y reportes; personalización de WooCommerce.",
+    "exp.e5p":"Interfaz web de un producto SaaS de componentes de diseño de circuitos integrados. Estimación de sprints con el líder del proyecto.",
+    "exp.e6p":"Sistema B2B de control de siniestros usado por 10 aseguradoras de Ecuador y El Salvador, mapa de calor de riesgos con Google Maps y microservicio de SMS.",
+    "edu.eyebrow":"// formación","edu.title":"Formación","edu.1t":"Maestría en Inteligencia Artificial y Ciencia de Datos","edu.2t":"Ingeniería en Computación",
+    "c.eyebrow":"// contacto","c.title":"¿Estás construyendo algo con IA? Hablemos.","c.sub":"Abierto a empleos remotos a tiempo completo para cualquier parte del mundo y a proyectos freelance."
+  }
+};
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el => EN[el.dataset.i18n] = el.innerHTML);
+I18N.en = EN;
+
+let lang = "en";
+try { lang = localStorage.getItem("rl-lang") || (navigator.language || "en").slice(0,2); } catch(e) { lang = (navigator.language || "en").slice(0,2); }
+if (!I18N[lang]) lang = "en";
+
+const btn = document.getElementById("langBtn");
+function applyLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = I18N[l][el.dataset.i18n]; if (v) el.innerHTML = v; });
+  btn.innerHTML = l === "en" ? "<b>EN</b> / ES" : "EN / <b>ES</b>";
+  try { localStorage.setItem("rl-lang", l); } catch(e) {}
+  runTerm();
+}
+btn.addEventListener("click", () => applyLang(lang === "en" ? "es" : "en"));
+
+/* terminal animation */
+const TERM = {
+  en: [
+    ['c-dim','$ agent run --task "answer customer"'],
+    ['','<span class="c-acc2">user</span> › Do you handle imports from China?'],
+    ['c-dim','  ↳ retrieving company docs… 3 matches'],
+    ['c-dim','  ↳ sending context → LLM'],
+    ['','<span class="c-acc">bot</span>  › Yes. We manage the full import:'],
+    ['','       freight, customs (DAI) and delivery.'],
+    ['','       Want a quote? I can open a ticket.'],
+    ['c-dim','  ↳ tool_call: create_lead()  <span class="c-acc">✓ 201</span>'],
+    ['c-warn','  ✔ done in 1.8s · tokens 412'],
+  ],
+  es: [
+    ['c-dim','$ agent run --task "atender cliente"'],
+    ['','<span class="c-acc2">usuario</span> › ¿Manejan importaciones desde China?'],
+    ['c-dim','  ↳ buscando en documentos… 3 coincidencias'],
+    ['c-dim','  ↳ enviando contexto → LLM'],
+    ['','<span class="c-acc">bot</span>  › Sí. Gestionamos toda la importación:'],
+    ['','       flete, aduana (DAI) y entrega.'],
+    ['','       ¿Quieres una cotización? Abro un ticket.'],
+    ['c-dim','  ↳ tool_call: crear_lead()  <span class="c-acc">✓ 201</span>'],
+    ['c-warn','  ✔ listo en 1.8s · tokens 412'],
+  ]
+};
+let termTimers = [];
+function runTerm(){
+  termTimers.forEach(clearTimeout); termTimers = [];
+  const box = document.getElementById("term");
+  box.innerHTML = "";
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  TERM[lang].forEach((l,i) => {
+    const d = document.createElement("div");
+    d.className = "ln " + l[0];
+    d.innerHTML = l[1] || "&nbsp;";
+    box.appendChild(d);
+    termTimers.push(setTimeout(() => d.classList.add("on"), reduce ? 0 : 400 + i * 520));
+  });
+  const c = document.createElement("div");
+  c.className = "ln on"; c.innerHTML = '<span class="c-acc">$</span> <span class="cursor"></span>';
+  termTimers.push(setTimeout(() => box.appendChild(c), reduce ? 0 : 400 + TERM[lang].length * 520));
+}
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* nav border */
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), {passive:true});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+applyLang(lang);
+</script>
+</body>
 </html>
