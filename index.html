@@ -254,6 +254,19 @@
 </nav>
 
 <main id="top">
+  <!-- Hero: the terminal opens up into its layers on scroll (layers.css, layers.js) -->
+  <div class="ly" id="behind">
+    <div class="ly-stage">
+      <div aria-hidden="true"><div class="ly-plane front" style="--c:var(--chat);--i:0"><div class="ly-bar"><i></i><i></i><i></i><span style="color:inherit">agent.run — roberto@dev</span></div><div class="term-body" id="term"></div></div>
+        <div class="ly-plane" style="--c:var(--api);--i:1"><div class="ly-bar"><i></i><i></i><i></i><span>chat.py</span></div><div class="ly-code" data-code="api"></div></div>
+        <div class="ly-plane" style="--c:var(--sql);--i:2"><div class="ly-bar"><i></i><i></i><i></i><span>search.sql</span></div><div class="ly-code" data-code="sql"></div></div>
+        <div class="ly-plane" style="--c:var(--ai);--i:3"><div class="ly-bar"><i></i><i></i><i></i><span>agent.py</span></div><div class="ly-code" data-code="ai"></div></div>
+        <div class="ly-plane" style="--c:var(--act);--i:4"><div class="ly-bar"><i></i><i></i><i></i><span>tools.py</span></div><div class="ly-code" data-code="act"></div></div></div>
+      <div><button class="ly-tag" type="button" style="--c:var(--chat)" data-i18n="ly.chat">Conversation</button><button class="ly-tag" type="button" style="--c:var(--api)" data-i18n="ly.api">API</button><button class="ly-tag" type="button" style="--c:var(--sql)" data-i18n="ly.sql">Search</button><button class="ly-tag" type="button" style="--c:var(--ai)" data-i18n="ly.ai">Model</button><button class="ly-tag" type="button" style="--c:var(--act)" data-i18n="ly.act">Action</button></div>
+      <p class="ly-note" data-i18n="ly.note">Example code, written for this page.</p>
+    </div>
+    <div class="ly-story">
+      <div class="ly-hero">
   <div class="wrap">
     <header class="hero">
       <div>
@@ -274,34 +287,17 @@
         </div>
       </div>
 
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>agent.run — roberto@dev</span></div>
-        <div class="term-body" id="term"></div>
-      </div>
+      <div class="ly-slot"></div>
     </header>
   </div>
-
-  <!-- One click, layer by layer (layers.css, layers.js) -->
-  <div class="ly" id="behind">
-    <div class="ly-stage">
-      <div aria-hidden="true"><div class="ly-plane" style="--c:var(--ui);--i:0"><div class="ly-bar"><i></i><i></i><i></i><span>app</span></div><div class="ly-app"><div class="ly-form"><b data-i18n="ly.app">Emergency reports</b><label><em style="font-style:normal" data-i18n="ly.prov">Province</em><span>Guayas <small>▾</small></span></label><label><em style="font-style:normal" data-i18n="ly.per">Period</em><span><small style="font-size:inherit" data-i18n="ly.24">Last 24 hours</small></span></label><button class="ly-go" type="button" tabindex="-1" data-i18n="ly.go">Generate report</button></div>
-        <div class="ly-out"><div class="ly-wait" data-i18n="ly.wait">The report will appear here</div><div class="ly-done"><strong data-i18n="ly.rep">Report: Guayas</strong><p data-i18n="ly.txt">6 events were recorded in the last 24 hours: 4 floods and 2 landslides. 31 families were affected.</p><div class="ly-bars"><div><span data-i18n="ly.fl">Floods</span><b>4</b><i style="--w:67%;--c1:var(--accent2)"></i></div><div><span data-i18n="ly.ls">Landslides</span><b>2</b><i style="--w:33%;--c1:var(--warn)"></i></div></div></div></div></div></div>
-        <div class="ly-plane" style="--c:var(--tsx);--i:1"><div class="ly-bar"><i></i><i></i><i></i><span>Report.tsx</span></div><div class="ly-code" data-code="tsx"></div></div>
-        <div class="ly-plane" style="--c:var(--api);--i:2"><div class="ly-bar"><i></i><i></i><i></i><span>reports.py</span></div><div class="ly-code" data-code="api"></div></div>
-        <div class="ly-plane" style="--c:var(--sql);--i:3"><div class="ly-bar"><i></i><i></i><i></i><span>events.sql</span></div><div class="ly-code" data-code="sql"></div><div class="ly-rows"><div><span>kind</span><span>total</span><span>families</span></div><div><span>flood</span><span>4</span><span>23</span></div><div><span>landslide</span><span>2</span><span>8</span></div></div></div>
-        <div class="ly-plane" style="--c:var(--ai);--i:4"><div class="ly-bar"><i></i><i></i><i></i><span>summary.py</span></div><div class="ly-code" data-code="ai"></div></div></div>
-      <div><button class="ly-tag" type="button" style="--c:var(--ui)" data-i18n="ly.ui">Interface</button><button class="ly-tag" type="button" style="--c:var(--tsx)" data-i18n="ly.tsx">Frontend</button><button class="ly-tag" type="button" style="--c:var(--api)" data-i18n="ly.api">API</button><button class="ly-tag" type="button" style="--c:var(--sql)" data-i18n="ly.sql">Database</button><button class="ly-tag" type="button" style="--c:var(--ai)" data-i18n="ly.ai">AI</button></div>
-      <p class="ly-note" data-i18n="ly.note">Example app, code and data, written for this page.</p>
-    </div>
-    <div class="ly-story">
-      <div class="ly-step"><div class="ly-text"><h2 data-i18n="ly.title">What happens behind one click</h2><p data-i18n="ly.lead">Scroll down and this app opens up layer by layer, from the screen to the code.</p><a class="ly-skip" href="#work" data-i18n="ly.skip">Skip to projects ↓</a></div></div>
+      </div>
       <div class="ly-gap" aria-hidden="true"></div>
-      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.ui">Interface</h3><p data-i18n="ly.ui.a">Someone picks a province and clicks “Generate report”. That is all they see.</p><ul><li>React</li><li>TypeScript</li><li>Vue 3</li><li>Material UI</li></ul><p data-i18n="ly.ui.b">Where I have done it: SITREP Automate, which generates official emergency reports for Ecuador's risk management secretariat.</p></div></div>
-      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.tsx">Frontend</h3><p data-i18n="ly.tsx.a">The click becomes a request, and the screen waits for the answer.</p><ul><li>React</li><li>TypeScript</li><li>Redux</li><li>Cypress</li></ul><p data-i18n="ly.tsx.b">Where I have done it: the MVP of an investment platform for PandoAlts, in the United States.</p></div></div>
-      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.api">API</h3><p data-i18n="ly.api.a">It checks who is asking, gathers the data and coordinates everything else.</p><ul><li>Python</li><li>Flask</li><li>PHP</li><li>Webhooks</li></ul><p data-i18n="ly.api.b">Where I have done it: Riesgos Ecuador Bot, a Telegram bot and API that collects field reports.</p></div></div>
-      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.sql">Database</h3><p data-i18n="ly.sql.a">It finds what happened in the last 24 hours and returns it already grouped.</p><ul><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Supabase</li></ul><p data-i18n="ly.sql.b">Where I have done it: a claims system used by 10 insurance companies, at GEA Internacional.</p></div></div>
-      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.ai">AI</h3><p data-i18n="ly.ai.a">A language model turns those rows into clear text, using only that data.</p><ul><li>LLMs</li><li>LangChain</li><li>LangGraph</li><li>RAG</li></ul><p data-i18n="ly.ai.b">Behind it: a Master's in AI &amp; Data Science, and the AI assistant I built for AseLogin.</p></div></div>
-      <div class="ly-step"><div class="ly-text"><h2 data-i18n="ly.end">And the report is ready</h2><p data-i18n="ly.endp">I build every layer, from the screen to the model.</p><a class="btn btn-primary" href="#work" data-i18n="ly.cta">See my work →</a></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.chat">Conversation</h3><p data-i18n="ly.chat.a">A customer asks and gets an answer in seconds. That is all they see.</p><ul><li>LLMs</li><li>React</li><li>WordPress</li><li>Telegram Bot API</li></ul><p data-i18n="ly.chat.b">Where I have done it: the AI assistant on AseLogin's website, for an international logistics firm.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.api">API</h3><p data-i18n="ly.api.a">It receives the question and coordinates everything that happens next.</p><ul><li>Python</li><li>Flask</li><li>REST</li><li>Webhooks</li></ul><p data-i18n="ly.api.b">Where I have done it: Riesgos Ecuador Bot, a Telegram bot and API that collects field reports.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.sql">Search</h3><p data-i18n="ly.sql.a">It finds the three company documents that best answer the question.</p><ul><li>PostgreSQL</li><li>Supabase</li><li>SQL Server</li><li>RAG</li></ul><p data-i18n="ly.sql.b">Where I have done it: SITREP Automate, which queries emergency events by type, province and date.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.ai">Model</h3><p data-i18n="ly.ai.a">It writes the answer using only those documents, and decides whether to act.</p><ul><li>LLMs</li><li>LangChain</li><li>LangGraph</li><li>Prompt engineering</li></ul><p data-i18n="ly.ai.b">Behind it: my Master's in AI &amp; Data Science.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.act">Action</h3><p data-i18n="ly.act.a">It opens the ticket and lets the sales team know, with nobody copying data.</p><ul><li>Python</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>JWT</li></ul><p data-i18n="ly.act.b">Where I have done it: AseLogin's platform, with 20-stage shipment tracking and notifications.</p></div></div>
+      <div class="ly-step"><div class="ly-text"><h2 data-i18n="ly.end">And the customer has an answer</h2><p data-i18n="ly.endp">I build every layer, from the conversation to the database.</p><a class="btn btn-primary" href="#work" data-i18n="ly.cta">See my work →</a></div></div>
     </div>
   </div>
 
@@ -501,37 +497,24 @@
 <script>
 const I18N = {
   es: {
-    "ly.app":"Informes de emergencia",
-    "ly.prov":"Provincia",
-    "ly.per":"Periodo",
-    "ly.24":"Últimas 24 horas",
-    "ly.go":"Generar informe",
-    "ly.wait":"El informe aparecerá aquí",
-    "ly.rep":"Informe: Guayas",
-    "ly.txt":"En las últimas 24 horas se registraron 6 eventos: 4 inundaciones y 2 deslizamientos. Hay 31 familias afectadas.",
-    "ly.fl":"Inundaciones",
-    "ly.ls":"Deslizamientos",
-    "ly.ui":"Interfaz",
-    "ly.ui.a":"Alguien elige una provincia y hace clic en «Generar informe». Es todo lo que ve.",
-    "ly.ui.b":"Dónde lo he hecho: SITREP Automate, que genera los informes oficiales de emergencia de la Secretaría Nacional de Gestión de Riesgos.",
-    "ly.tsx":"Frontend",
-    "ly.tsx.a":"El clic se convierte en una petición y la pantalla espera la respuesta.",
-    "ly.tsx.b":"Dónde lo he hecho: el MVP de una plataforma de inversión para PandoAlts, en Estados Unidos.",
+    "ly.chat":"Conversación",
+    "ly.chat.a":"Un cliente pregunta y recibe respuesta en segundos. Es todo lo que ve.",
+    "ly.chat.b":"Dónde lo he hecho: el asistente con IA del sitio de AseLogin, una empresa de logística internacional.",
     "ly.api":"API",
-    "ly.api.a":"Revisa quién pregunta, reúne los datos y coordina todo lo demás.",
+    "ly.api.a":"Recibe la pregunta y coordina todo lo que pasa después.",
     "ly.api.b":"Dónde lo he hecho: Riesgos Ecuador Bot, un bot de Telegram y una API que recogen reportes de campo.",
-    "ly.sql":"Base de datos",
-    "ly.sql.a":"Busca lo que pasó en las últimas 24 horas y lo devuelve ya agrupado.",
-    "ly.sql.b":"Dónde lo he hecho: un sistema de siniestros usado por 10 aseguradoras, en GEA Internacional.",
-    "ly.ai":"IA",
-    "ly.ai.a":"Un modelo de lenguaje convierte esas filas en un texto claro, usando solo esos datos.",
-    "ly.ai.b":"Lo respaldan mi Maestría en IA y Ciencia de Datos y el asistente de IA que hice para AseLogin.",
-    "ly.note":"App, código y datos de ejemplo, hechos para esta página.",
-    "ly.title":"Lo que pasa detrás de un clic",
-    "ly.lead":"Baja y esta app se abre capa por capa, de la pantalla al código.",
-    "ly.skip":"Saltar a los proyectos ↓",
-    "ly.end":"Y el informe está listo",
-    "ly.endp":"Construyo todas las capas, de la pantalla al modelo.",
+    "ly.sql":"Búsqueda",
+    "ly.sql.a":"Encuentra los tres documentos de la empresa que mejor responden la pregunta.",
+    "ly.sql.b":"Dónde lo he hecho: SITREP Automate, que consulta eventos de emergencia por tipo, provincia y fecha.",
+    "ly.ai":"Modelo",
+    "ly.ai.a":"Redacta la respuesta solo con esos documentos y decide si hace falta actuar.",
+    "ly.ai.b":"Lo respalda mi Maestría en IA y Ciencia de Datos.",
+    "ly.act":"Acción",
+    "ly.act.a":"Abre el ticket y avisa al equipo de ventas, sin que nadie copie datos.",
+    "ly.act.b":"Dónde lo he hecho: la plataforma de AseLogin, con seguimiento de embarques en 20 etapas y notificaciones.",
+    "ly.note":"Código de ejemplo, hecho para esta página.",
+    "ly.end":"Y el cliente ya tiene su respuesta",
+    "ly.endp":"Construyo todas las capas, de la conversación a la base de datos.",
     "ly.cta":"Ver proyectos →",
     "nav.work":"Proyectos","nav.stack":"Stack","nav.exp":"Experiencia","nav.contact":"Contacto",
     "hero.status":"Disponible · Remoto, desde cualquier parte del mundo",
