@@ -235,7 +235,7 @@
     .rv,.ln{opacity:1;transform:none}
   }
 </style>
-<link rel="stylesheet" href="computer.css">
+<link rel="stylesheet" href="layers.css">
 </head>
 <body>
 <div class="bg-grid"></div><div class="bg-glow"></div>
@@ -281,20 +281,27 @@
     </header>
   </div>
 
-  <!-- Computer that comes apart on scroll (computer.css, computer.js) -->
-  <div class="pc" id="inside">
-    <div class="pc-stage"><div class="pc-disc"></div><canvas aria-hidden="true"></canvas><svg class="pc-wires" aria-hidden="true"></svg><div class="pc-tags"><button class="pc-tag" type="button" data-i18n="pc.screen">Screen</button><button class="pc-tag" type="button" data-i18n="pc.keyboard">Keyboard</button><button class="pc-tag" type="button" data-i18n="pc.cpu">Processor</button><button class="pc-tag" type="button" data-i18n="pc.ram">Memory</button><button class="pc-tag" type="button" data-i18n="pc.board">Motherboard</button><button class="pc-tag" type="button" data-i18n="pc.drive">Drive</button><button class="pc-tag" type="button" data-i18n="pc.fan">Fan</button></div></div>
-    <div class="pc-story">
-      <div class="pc-step"><div class="pc-text"><h2 data-i18n="pc.title">Take a look inside</h2><p data-i18n="pc.lead">Scroll slowly and the computer comes apart. Each piece is a part of my work.</p><a class="pc-skip" href="#work" data-i18n="pc.skip">Skip to projects ↓</a></div></div>
-      <div class="pc-step" aria-hidden="true"></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.screen">Screen</h3><p data-i18n="pc.screen.a">Frontend: what people see and touch.</p><ul><li>React</li><li>TypeScript</li><li>Vue 3</li><li>Redux</li><li>Material UI</li></ul><p data-i18n="pc.screen.b">MVP of an alternative-investment platform for PandoAlts, in the United States.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.keyboard">Keyboard</h3><p data-i18n="pc.keyboard.a">The languages I write in.</p><ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li></ul><p data-i18n="pc.keyboard.b">Claims-control system used by 10 insurance companies in Ecuador and El Salvador, at GEA Internacional.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.cpu">Processor</h3><p data-i18n="pc.cpu.a">Artificial intelligence: where the thinking happens.</p><ul><li>LLMs</li><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>PyTorch</li></ul><p data-i18n="pc.cpu.b">AseLogin: an AI assistant that answers visitors using the content of the entire website.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.ram">Memory</h3><p data-i18n="pc.ram.a">Master's in Artificial Intelligence &amp; Data Science.</p><p data-i18n="pc.ram.b">Universidad Casa Grande, 2025–2026. Before that, Computer Engineering at Universidad Católica de Santiago de Guayaquil.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.board">Motherboard</h3><p data-i18n="pc.board.a">Backend: what connects everything else.</p><ul><li data-i18n="pc.apis">REST APIs</li><li>SOAP</li><li>Webhooks</li><li data-i18n="pc.micro">Microservices</li></ul><p data-i18n="pc.board.b">Riesgos Ecuador Bot: sends daily bulletins on Telegram and collects field reports with their location.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.drive">Drive</h3><p data-i18n="pc.drive.a">Data: stored well and put to use.</p><ul><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Supabase</li></ul><p data-i18n="pc.drive.b">SITREP Automate: generates 5 types of emergency reports in PDF and Word that used to be written by hand.</p></div></div>
-      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.fan">Fan</h3><p data-i18n="pc.fan.a">Testing and deployment: nothing overheats.</p><ul><li>Docker</li><li>Google Cloud</li><li>Git</li><li>Cypress</li><li>PHPUnit</li></ul><p data-i18n="pc.fan.b">End-to-end tests with Cypress on the PandoAlts platform.</p></div></div>
-      <div class="pc-step"><div class="pc-text"><h2 data-i18n="pc.end">All together, it works</h2><p data-i18n="pc.endp">These are the projects where I put it to work.</p><a class="btn btn-primary" href="#work" data-i18n="pc.cta">See my work →</a></div></div>
+  <!-- One click, layer by layer (layers.css, layers.js) -->
+  <div class="ly" id="behind">
+    <div class="ly-stage">
+      <div aria-hidden="true"><div class="ly-plane" style="--c:var(--ui);--i:0"><div class="ly-bar"><i></i><i></i><i></i><span>app</span></div><div class="ly-app"><div class="ly-form"><b data-i18n="ly.app">Emergency reports</b><label><em style="font-style:normal" data-i18n="ly.prov">Province</em><span>Guayas <small>▾</small></span></label><label><em style="font-style:normal" data-i18n="ly.per">Period</em><span><small style="font-size:inherit" data-i18n="ly.24">Last 24 hours</small></span></label><button class="ly-go" type="button" tabindex="-1" data-i18n="ly.go">Generate report</button></div>
+        <div class="ly-out"><div class="ly-wait" data-i18n="ly.wait">The report will appear here</div><div class="ly-done"><strong data-i18n="ly.rep">Report: Guayas</strong><p data-i18n="ly.txt">6 events were recorded in the last 24 hours: 4 floods and 2 landslides. 31 families were affected.</p><div class="ly-bars"><div><span data-i18n="ly.fl">Floods</span><b>4</b><i style="--w:67%;--c1:var(--accent2)"></i></div><div><span data-i18n="ly.ls">Landslides</span><b>2</b><i style="--w:33%;--c1:var(--warn)"></i></div></div></div></div></div></div>
+        <div class="ly-plane" style="--c:var(--tsx);--i:1"><div class="ly-bar"><i></i><i></i><i></i><span>Report.tsx</span></div><div class="ly-code" data-code="tsx"></div></div>
+        <div class="ly-plane" style="--c:var(--api);--i:2"><div class="ly-bar"><i></i><i></i><i></i><span>reports.py</span></div><div class="ly-code" data-code="api"></div></div>
+        <div class="ly-plane" style="--c:var(--sql);--i:3"><div class="ly-bar"><i></i><i></i><i></i><span>events.sql</span></div><div class="ly-code" data-code="sql"></div><div class="ly-rows"><div><span>kind</span><span>total</span><span>families</span></div><div><span>flood</span><span>4</span><span>23</span></div><div><span>landslide</span><span>2</span><span>8</span></div></div></div>
+        <div class="ly-plane" style="--c:var(--ai);--i:4"><div class="ly-bar"><i></i><i></i><i></i><span>summary.py</span></div><div class="ly-code" data-code="ai"></div></div></div>
+      <div><button class="ly-tag" type="button" style="--c:var(--ui)" data-i18n="ly.ui">Interface</button><button class="ly-tag" type="button" style="--c:var(--tsx)" data-i18n="ly.tsx">Frontend</button><button class="ly-tag" type="button" style="--c:var(--api)" data-i18n="ly.api">API</button><button class="ly-tag" type="button" style="--c:var(--sql)" data-i18n="ly.sql">Database</button><button class="ly-tag" type="button" style="--c:var(--ai)" data-i18n="ly.ai">AI</button></div>
+      <p class="ly-note" data-i18n="ly.note">Example app, code and data, written for this page.</p>
+    </div>
+    <div class="ly-story">
+      <div class="ly-step"><div class="ly-text"><h2 data-i18n="ly.title">What happens behind one click</h2><p data-i18n="ly.lead">Scroll down and this app opens up layer by layer, from the screen to the code.</p><a class="ly-skip" href="#work" data-i18n="ly.skip">Skip to projects ↓</a></div></div>
+      <div class="ly-gap" aria-hidden="true"></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.ui">Interface</h3><p data-i18n="ly.ui.a">Someone picks a province and clicks “Generate report”. That is all they see.</p><ul><li>React</li><li>TypeScript</li><li>Vue 3</li><li>Material UI</li></ul><p data-i18n="ly.ui.b">Where I have done it: SITREP Automate, which generates official emergency reports for Ecuador's risk management secretariat.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.tsx">Frontend</h3><p data-i18n="ly.tsx.a">The click becomes a request, and the screen waits for the answer.</p><ul><li>React</li><li>TypeScript</li><li>Redux</li><li>Cypress</li></ul><p data-i18n="ly.tsx.b">Where I have done it: the MVP of an investment platform for PandoAlts, in the United States.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.api">API</h3><p data-i18n="ly.api.a">It checks who is asking, gathers the data and coordinates everything else.</p><ul><li>Python</li><li>Flask</li><li>PHP</li><li>Webhooks</li></ul><p data-i18n="ly.api.b">Where I have done it: Riesgos Ecuador Bot, a Telegram bot and API that collects field reports.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.sql">Database</h3><p data-i18n="ly.sql.a">It finds what happened in the last 24 hours and returns it already grouped.</p><ul><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Supabase</li></ul><p data-i18n="ly.sql.b">Where I have done it: a claims system used by 10 insurance companies, at GEA Internacional.</p></div></div>
+      <div class="ly-step"><div class="ly-card"><h3 data-i18n="ly.ai">AI</h3><p data-i18n="ly.ai.a">A language model turns those rows into clear text, using only that data.</p><ul><li>LLMs</li><li>LangChain</li><li>LangGraph</li><li>RAG</li></ul><p data-i18n="ly.ai.b">Behind it: a Master's in AI &amp; Data Science, and the AI assistant I built for AseLogin.</p></div></div>
+      <div class="ly-step"><div class="ly-text"><h2 data-i18n="ly.end">And the report is ready</h2><p data-i18n="ly.endp">I build every layer, from the screen to the model.</p><a class="btn btn-primary" href="#work" data-i18n="ly.cta">See my work →</a></div></div>
     </div>
   </div>
 
@@ -494,35 +501,38 @@
 <script>
 const I18N = {
   es: {
-    "pc.title":"Mira lo que llevo por dentro",
-    "pc.lead":"Baja despacio y la computadora se desarma. Cada pieza es una parte de mi trabajo.",
-    "pc.skip":"Saltar a los proyectos ↓",
-    "pc.end":"Todo junto, funciona",
-    "pc.endp":"Estos son los proyectos donde lo he puesto a trabajar.",
-    "pc.cta":"Ver proyectos →",
-    "pc.screen":"Pantalla",
-    "pc.screen.a":"Frontend: lo que la gente ve y toca.",
-    "pc.screen.b":"MVP de una plataforma de inversión en activos alternativos para PandoAlts, en Estados Unidos.",
-    "pc.keyboard":"Teclado",
-    "pc.keyboard.a":"Los lenguajes con los que escribo.",
-    "pc.keyboard.b":"Sistema de gestión de siniestros usado por 10 aseguradoras en Ecuador y El Salvador, en GEA Internacional.",
-    "pc.cpu":"Procesador",
-    "pc.cpu.a":"Inteligencia artificial: donde se piensa.",
-    "pc.cpu.b":"AseLogin: asistente de IA que responde a los visitantes con la información de todo el sitio web.",
-    "pc.ram":"Memoria",
-    "pc.ram.a":"Maestría en Inteligencia Artificial y Ciencia de Datos.",
-    "pc.ram.b":"Universidad Casa Grande, 2025–2026. Antes, Ingeniería en Computación en la Universidad Católica de Santiago de Guayaquil.",
-    "pc.board":"Placa",
-    "pc.board.a":"Backend: lo que conecta todo lo demás.",
-    "pc.board.b":"Riesgos Ecuador Bot: envía boletines diarios por Telegram y recibe reportes de campo con ubicación.",
-    "pc.drive":"Disco",
-    "pc.drive.a":"Datos: guardarlos bien y sacarles provecho.",
-    "pc.drive.b":"SITREP Automate: genera 5 tipos de informes de emergencia en PDF y Word que antes se redactaban a mano.",
-    "pc.fan":"Ventilador",
-    "pc.fan.a":"Pruebas y despliegue: que nada se recaliente.",
-    "pc.fan.b":"Pruebas de punta a punta con Cypress en la plataforma de PandoAlts.",
-    "pc.apis":"APIs REST",
-    "pc.micro":"Microservicios",
+    "ly.app":"Informes de emergencia",
+    "ly.prov":"Provincia",
+    "ly.per":"Periodo",
+    "ly.24":"Últimas 24 horas",
+    "ly.go":"Generar informe",
+    "ly.wait":"El informe aparecerá aquí",
+    "ly.rep":"Informe: Guayas",
+    "ly.txt":"En las últimas 24 horas se registraron 6 eventos: 4 inundaciones y 2 deslizamientos. Hay 31 familias afectadas.",
+    "ly.fl":"Inundaciones",
+    "ly.ls":"Deslizamientos",
+    "ly.ui":"Interfaz",
+    "ly.ui.a":"Alguien elige una provincia y hace clic en «Generar informe». Es todo lo que ve.",
+    "ly.ui.b":"Dónde lo he hecho: SITREP Automate, que genera los informes oficiales de emergencia de la Secretaría Nacional de Gestión de Riesgos.",
+    "ly.tsx":"Frontend",
+    "ly.tsx.a":"El clic se convierte en una petición y la pantalla espera la respuesta.",
+    "ly.tsx.b":"Dónde lo he hecho: el MVP de una plataforma de inversión para PandoAlts, en Estados Unidos.",
+    "ly.api":"API",
+    "ly.api.a":"Revisa quién pregunta, reúne los datos y coordina todo lo demás.",
+    "ly.api.b":"Dónde lo he hecho: Riesgos Ecuador Bot, un bot de Telegram y una API que recogen reportes de campo.",
+    "ly.sql":"Base de datos",
+    "ly.sql.a":"Busca lo que pasó en las últimas 24 horas y lo devuelve ya agrupado.",
+    "ly.sql.b":"Dónde lo he hecho: un sistema de siniestros usado por 10 aseguradoras, en GEA Internacional.",
+    "ly.ai":"IA",
+    "ly.ai.a":"Un modelo de lenguaje convierte esas filas en un texto claro, usando solo esos datos.",
+    "ly.ai.b":"Lo respaldan mi Maestría en IA y Ciencia de Datos y el asistente de IA que hice para AseLogin.",
+    "ly.note":"App, código y datos de ejemplo, hechos para esta página.",
+    "ly.title":"Lo que pasa detrás de un clic",
+    "ly.lead":"Baja y esta app se abre capa por capa, de la pantalla al código.",
+    "ly.skip":"Saltar a los proyectos ↓",
+    "ly.end":"Y el informe está listo",
+    "ly.endp":"Construyo todas las capas, de la pantalla al modelo.",
+    "ly.cta":"Ver proyectos →",
     "nav.work":"Proyectos","nav.stack":"Stack","nav.exp":"Experiencia","nav.contact":"Contacto",
     "hero.status":"Disponible · Remoto, desde cualquier parte del mundo",
     "hero.title":"Desarrollador IA<br><span class=\"grad\">&amp; Full-Stack Engineer</span>",
@@ -634,6 +644,6 @@ addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10),
 document.getElementById("yr").textContent = new Date().getFullYear();
 applyLang(lang);
 </script>
-<script src="computer.js"></script>
+<script src="layers.js"></script>
 </body>
 </html>
