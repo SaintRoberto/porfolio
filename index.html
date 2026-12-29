@@ -235,6 +235,7 @@
     .rv,.ln{opacity:1;transform:none}
   }
 </style>
+<link rel="stylesheet" href="computer.css">
 </head>
 <body>
 <div class="bg-grid"></div><div class="bg-glow"></div>
@@ -278,6 +279,23 @@
         <div class="term-body" id="term"></div>
       </div>
     </header>
+  </div>
+
+  <!-- Computer that comes apart on scroll (computer.css, computer.js) -->
+  <div class="pc" id="inside">
+    <div class="pc-stage"><div class="pc-disc"></div><canvas aria-hidden="true"></canvas><svg class="pc-wires" aria-hidden="true"></svg><div class="pc-tags"><button class="pc-tag" type="button" data-i18n="pc.screen">Screen</button><button class="pc-tag" type="button" data-i18n="pc.keyboard">Keyboard</button><button class="pc-tag" type="button" data-i18n="pc.cpu">Processor</button><button class="pc-tag" type="button" data-i18n="pc.ram">Memory</button><button class="pc-tag" type="button" data-i18n="pc.board">Motherboard</button><button class="pc-tag" type="button" data-i18n="pc.drive">Drive</button><button class="pc-tag" type="button" data-i18n="pc.fan">Fan</button></div></div>
+    <div class="pc-story">
+      <div class="pc-step"><div class="pc-text"><h2 data-i18n="pc.title">Take a look inside</h2><p data-i18n="pc.lead">Scroll slowly and the computer comes apart. Each piece is a part of my work.</p><a class="pc-skip" href="#work" data-i18n="pc.skip">Skip to projects ↓</a></div></div>
+      <div class="pc-step" aria-hidden="true"></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.screen">Screen</h3><p data-i18n="pc.screen.a">Frontend: what people see and touch.</p><ul><li>React</li><li>TypeScript</li><li>Vue 3</li><li>Redux</li><li>Material UI</li></ul><p data-i18n="pc.screen.b">MVP of an alternative-investment platform for PandoAlts, in the United States.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.keyboard">Keyboard</h3><p data-i18n="pc.keyboard.a">The languages I write in.</p><ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li></ul><p data-i18n="pc.keyboard.b">Claims-control system used by 10 insurance companies in Ecuador and El Salvador, at GEA Internacional.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.cpu">Processor</h3><p data-i18n="pc.cpu.a">Artificial intelligence: where the thinking happens.</p><ul><li>LLMs</li><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>PyTorch</li></ul><p data-i18n="pc.cpu.b">AseLogin: an AI assistant that answers visitors using the content of the entire website.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.ram">Memory</h3><p data-i18n="pc.ram.a">Master's in Artificial Intelligence &amp; Data Science.</p><p data-i18n="pc.ram.b">Universidad Casa Grande, 2025–2026. Before that, Computer Engineering at Universidad Católica de Santiago de Guayaquil.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.board">Motherboard</h3><p data-i18n="pc.board.a">Backend: what connects everything else.</p><ul><li data-i18n="pc.apis">REST APIs</li><li>SOAP</li><li>Webhooks</li><li data-i18n="pc.micro">Microservices</li></ul><p data-i18n="pc.board.b">Riesgos Ecuador Bot: sends daily bulletins on Telegram and collects field reports with their location.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.drive">Drive</h3><p data-i18n="pc.drive.a">Data: stored well and put to use.</p><ul><li>PostgreSQL</li><li>SQL Server</li><li>MySQL</li><li>Supabase</li></ul><p data-i18n="pc.drive.b">SITREP Automate: generates 5 types of emergency reports in PDF and Word that used to be written by hand.</p></div></div>
+      <div class="pc-step"><div class="pc-card"><h3 data-i18n="pc.fan">Fan</h3><p data-i18n="pc.fan.a">Testing and deployment: nothing overheats.</p><ul><li>Docker</li><li>Google Cloud</li><li>Git</li><li>Cypress</li><li>PHPUnit</li></ul><p data-i18n="pc.fan.b">End-to-end tests with Cypress on the PandoAlts platform.</p></div></div>
+      <div class="pc-step"><div class="pc-text"><h2 data-i18n="pc.end">All together, it works</h2><p data-i18n="pc.endp">These are the projects where I put it to work.</p><a class="btn btn-primary" href="#work" data-i18n="pc.cta">See my work →</a></div></div>
+    </div>
   </div>
 
   <!-- What I do -->
@@ -476,6 +494,35 @@
 <script>
 const I18N = {
   es: {
+    "pc.title":"Mira lo que llevo por dentro",
+    "pc.lead":"Baja despacio y la computadora se desarma. Cada pieza es una parte de mi trabajo.",
+    "pc.skip":"Saltar a los proyectos ↓",
+    "pc.end":"Todo junto, funciona",
+    "pc.endp":"Estos son los proyectos donde lo he puesto a trabajar.",
+    "pc.cta":"Ver proyectos →",
+    "pc.screen":"Pantalla",
+    "pc.screen.a":"Frontend: lo que la gente ve y toca.",
+    "pc.screen.b":"MVP de una plataforma de inversión en activos alternativos para PandoAlts, en Estados Unidos.",
+    "pc.keyboard":"Teclado",
+    "pc.keyboard.a":"Los lenguajes con los que escribo.",
+    "pc.keyboard.b":"Sistema de gestión de siniestros usado por 10 aseguradoras en Ecuador y El Salvador, en GEA Internacional.",
+    "pc.cpu":"Procesador",
+    "pc.cpu.a":"Inteligencia artificial: donde se piensa.",
+    "pc.cpu.b":"AseLogin: asistente de IA que responde a los visitantes con la información de todo el sitio web.",
+    "pc.ram":"Memoria",
+    "pc.ram.a":"Maestría en Inteligencia Artificial y Ciencia de Datos.",
+    "pc.ram.b":"Universidad Casa Grande, 2025–2026. Antes, Ingeniería en Computación en la Universidad Católica de Santiago de Guayaquil.",
+    "pc.board":"Placa",
+    "pc.board.a":"Backend: lo que conecta todo lo demás.",
+    "pc.board.b":"Riesgos Ecuador Bot: envía boletines diarios por Telegram y recibe reportes de campo con ubicación.",
+    "pc.drive":"Disco",
+    "pc.drive.a":"Datos: guardarlos bien y sacarles provecho.",
+    "pc.drive.b":"SITREP Automate: genera 5 tipos de informes de emergencia en PDF y Word que antes se redactaban a mano.",
+    "pc.fan":"Ventilador",
+    "pc.fan.a":"Pruebas y despliegue: que nada se recaliente.",
+    "pc.fan.b":"Pruebas de punta a punta con Cypress en la plataforma de PandoAlts.",
+    "pc.apis":"APIs REST",
+    "pc.micro":"Microservicios",
     "nav.work":"Proyectos","nav.stack":"Stack","nav.exp":"Experiencia","nav.contact":"Contacto",
     "hero.status":"Disponible · Remoto, desde cualquier parte del mundo",
     "hero.title":"Desarrollador IA<br><span class=\"grad\">&amp; Full-Stack Engineer</span>",
@@ -587,5 +634,6 @@ addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10),
 document.getElementById("yr").textContent = new Date().getFullYear();
 applyLang(lang);
 </script>
+<script src="computer.js"></script>
 </body>
 </html>
